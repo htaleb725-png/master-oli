@@ -23,7 +23,7 @@ export const PdfReceiptTemplate = React.forwardRef<HTMLDivElement, PdfReceiptTem
         ltr: Boolean(record.secondaryPhone),
       },
       { label: 'عنوان السكن الحالي', value: record.address },
-      { label: 'المعرف / رقم الهوية الوطنية', value: record.identifier, ltr: true },
+      { label: 'اسم المعرف', value: record.identifier },
       { label: 'نسبة العجز', value: `${record.disabilityPercentage}%`, ltr: true },
     ];
 
@@ -75,7 +75,7 @@ export const PdfReceiptTemplate = React.forwardRef<HTMLDivElement, PdfReceiptTem
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-              <IraqEmblem className="h-[74px] w-[62px] shrink-0" />
+              <IraqEmblem className="h-[80px] w-auto shrink-0" />
               <div>
                 <div style={{ fontSize: '14px', color: '#E2E8F0', fontWeight: 500 }}>
                   جمهورية العراق

@@ -69,7 +69,7 @@ export const SuccessView: React.FC<SuccessViewProps> = ({ record, onNewForm }) =
       ltr: Boolean(record.secondaryPhone),
     },
     { label: 'عنوان السكن الحالي', value: record.address },
-    { label: 'المعرف / رقم الهوية الوطنية', value: record.identifier, ltr: true },
+    { label: 'اسم المعرف', value: record.identifier },
     { label: 'نسبة العجز', value: `${record.disabilityPercentage}%`, ltr: true },
   ];
 

@@ -14,7 +14,7 @@ export const MP_PHOTO_SRC = '/mp-photo.jpg';
  * إذا أردت استبدال شعار جمهورية العراق بصورة خاصة، ضع رابطها هنا (مثل '/iraq-emblem.png').
  * عند تركه فارغاً يُعرض الشعار الهندسي الرسمي المدمج تلقائياً.
  */
-export const IRAQ_EMBLEM_SRC = '';
+export const IRAQ_EMBLEM_SRC = '/iraq-emblem.png';
 
 /**
  * رابط قناة الواتساب الرسمية للانضمام بعد التسجيل.

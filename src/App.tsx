@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Copy,
   Home,
-  IdCard,
   Loader2,
   Percent,
   Phone,
@@ -301,7 +300,7 @@ export default function App() {
 
               <div>
                 <div className="flex items-center justify-center gap-2 sm:justify-start">
-                  <IraqEmblem className="h-7 w-6 shrink-0" />
+                  <IraqEmblem className="h-9 w-auto shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" />
                   <span className="text-xs font-semibold text-[#E8CD74] sm:text-sm">
                     جمهورية العراق · مكتب النائب علا الناشي
                   </span>
@@ -530,7 +529,7 @@ export default function App() {
                   )}
                 </div>
 
-                {/* 5. المعرف / رقم الهوية الوطنية */}
+                {/* 5. المعرف */}
                 <div
                   className="animate-enter"
                   style={{ animationDelay: '0.36s' }}
@@ -539,10 +538,10 @@ export default function App() {
                     htmlFor="field-identifier"
                     className="mb-1.5 block text-[13px] font-bold text-[#0B2239]"
                   >
-                    المعرف / رقم الهوية الوطنية <span className="text-[#C59B27]">*</span>
+                    المعرف <span className="text-[#C59B27]">*</span>
                   </label>
                   <div className="relative">
-                    <IdCard
+                    <UserCheck
                       className="pointer-events-none absolute right-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400"
                       aria-hidden="true"
                     />
@@ -555,7 +554,7 @@ export default function App() {
                       value={formData.identifier}
                       onChange={(e) => updateField('identifier', e.target.value)}
                       onBlur={() => handleBlur('identifier')}
-                      placeholder="أدخل رقم المعرف أو البطاقة الوطنية..."
+                      placeholder="اكتب اسم المعرف..."
                       className={`min-h-[48px] w-full rounded-xl border bg-[#FAFBFD] py-2.5 pr-11 pl-3.5 text-[15px] text-slate-900 placeholder-slate-400 tabular-nums transition-all duration-150 focus:bg-white focus:outline-none focus-visible:ring-3 disabled:opacity-60 ${
                         errors.identifier
                           ? 'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/15'

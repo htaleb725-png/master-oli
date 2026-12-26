@@ -133,7 +133,7 @@ export function validateForm(data: MasterFormData): FormErrors {
 
   const identifierClean = cleanSpaces(data.identifier);
   if (!identifierClean) {
-    errors.identifier = 'يرجى إدخال المعرف / رقم الهوية الوطنية.';
+    errors.identifier = 'يرجى إدخال اسم المعرف.';
   }
 
   const pctRaw = toEnglishDigits(data.disabilityPercentage).trim();
@@ -203,7 +203,7 @@ export function buildWhatsAppMessage(record: SubmissionRecord): string {
     `• رقم الهاتف الأول: ${record.primaryPhone}`,
     `• رقم الهاتف الثاني: ${record.secondaryPhone ? record.secondaryPhone : 'غير متوفر'}`,
     `• عنوان السكن الحالي: ${record.address}`,
-    `• المعرف / رقم الهوية الوطنية: ${record.identifier}`,
+    `• اسم المعرف: ${record.identifier}`,
     `• نسبة العجز: ${record.disabilityPercentage}%`,
     '━━━━━━━━━━━━━━━━━━━━',
     'تم التوثيق بنجاح عبر الاستمارة الإلكترونية الرسمية.',
