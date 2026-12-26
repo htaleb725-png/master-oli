@@ -1,8 +1,9 @@
 /**
- * ضع رابط Google Apps Script Web App URL هنا مباشرة
- * (أو عبر المتغير البيئي VITE_APPS_SCRIPT_URL).
+ * رابط Google Apps Script Web App URL مضبوط داخلياً مباشرة
+ * للعمل فوراً دون الحاجة لإضافة متغيرات بيئية في Vercel.
  */
-export const SCRIPT_URL = (import.meta.env.VITE_APPS_SCRIPT_URL || '').trim();
+export const SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwg9RGXBIvx63bqinTlEwxCByDoIv463-HpMW9Skpi7glogOiPWPnDIYZlFASA6LCci/exec';
 
 /**
  * اسم ملف صورة النائب داخل مجلد public (سهل الاستبدال عند الرفع على GitHub).
