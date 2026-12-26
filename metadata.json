@@ -1,0 +1,6 @@
+{
+  "name": "استمارة إصدار الماستر - مكتب النائب علا الناشي",
+  "description": "استمارة إلكترونية رسمية لاستلام بيانات إصدار بطاقة الماستر وتنظيمها عبر Google Sheets مع مشاركة فورية عبر واتساب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

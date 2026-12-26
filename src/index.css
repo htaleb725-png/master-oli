@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-sans: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+    background-color: #edf1f6;
+    color: #0b1829;
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #edf1f6;
+    background-image:
+      radial-gradient(ellipse 65% 50% at 85% 10%, rgba(212, 175, 55, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 55% at 15% 90%, rgba(11, 34, 57, 0.11), transparent 65%);
+    color: #0b1829;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Staggered smooth entrance animations on page load (compositor-only) */
+@keyframes enterUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes enterScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(120%); }
+  100% { transform: translateX(-120%); }
+}
+
+@keyframes checkCircleDraw {
+  0% { stroke-dashoffset: 166; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes checkMarkDraw {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-enter {
+  opacity: 0;
+  animation: enterUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-enter-logo {
+  opacity: 0;
+  animation: enterScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(245, 224, 146, 0.22) 50%,
+    transparent 75%
+  );
+  transform: translateX(120%);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: shimmerSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-check-pop {
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-check-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: checkCircleDraw 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.animate-check-mark {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkMarkDraw 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.35s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-logo,
+  .animate-spin-slow,
+  .animate-check-pop,
+  .animate-check-circle,
+  .animate-check-mark,
+  .btn-sheen:hover::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
